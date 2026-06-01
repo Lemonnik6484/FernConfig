@@ -201,8 +201,9 @@ dependencies {
 
 loom {
     runConfigs.configureEach {
-        ideConfigGenerated = false
-        vmArgs ['']
+        // to make sure it generates all "Minecraft Client (:subproject_name)" applications
+        ideConfigGenerated = true
+        vmArgs []
     }
 
     if (platform == 'forge') {
