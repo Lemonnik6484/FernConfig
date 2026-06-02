@@ -1,7 +1,7 @@
 # Metadata
 mod.id = "fern_config"
 mod.name = "Fern Config"
-mod.version = "0.0.1"
+mod.version = "0.1.0"
 mod.group = "dev.lemonnik"
 mod.description = "config"
 mod.authors = "Lemonnik"
