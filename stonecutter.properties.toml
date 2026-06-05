@@ -2,7 +2,7 @@
 mod.id = "fern_config"
 mod.name = "FernConfig"
 mod.version = "0.1.0"
-mod.group = "dev.lemonnik.fern_config"
+mod.group = "dev.lemonnik"
 mod.description = "config"
 mod.authors = "Lemonnik"
 mod.homepage = "https://modrinth.com/mod/fern-config/"
