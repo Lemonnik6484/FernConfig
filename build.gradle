@@ -364,7 +364,7 @@ publishMods {
 publishing {
     publications {
         create("maven${project.name.capitalize()}", MavenPublication) {
-            artifactId = "${modName}-${platform}-${minecraftVersion}"
+            artifactId = modVersion
 
             from components.java
         }
