@@ -364,19 +364,24 @@ publishMods {
 publishing {
     publications {
         create("maven${project.name.capitalize()}", MavenPublication) {
-            artifactId = modId
+            artifactId = "${modName}-${platform}-${minecraftVersion}"
 
             from components.java
         }
     }
 
     repositories {
-        maven {
-            url = uri("changeme") // TODO: set maven url
+        def mavenToken = System.getenv("MAVEN_TOKEN")
 
-            credentials {
-                username = "changeme" // TODO: set maven username
-                password = System.getenv("MAVEN_TOKEN") // TODO: set maven token
+        if (mavenToken != null && !mavenToken.isEmpty()) {
+            maven {
+                url = uri("http://lemonnik.ddns.net:16555/releases")
+                allowInsecureProtocol = true
+
+                credentials {
+                    username = "lemonnik"
+                    password = mavenToken
+                }
             }
         }
     }
