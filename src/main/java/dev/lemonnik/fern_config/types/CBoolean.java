@@ -4,7 +4,6 @@ import dev.lemonnik.fern_config.CExporter;
 import dev.lemonnik.fern_config.utils.CValue;
 
 public class CBoolean extends CValue<Boolean> {
-    private static final String PREFIX = "B";
     private final boolean defaultValue;
     private Boolean value;
 
