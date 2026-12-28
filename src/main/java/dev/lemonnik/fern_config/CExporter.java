@@ -110,6 +110,14 @@ public class CExporter {
                             }
                             break;
                         }
+                        case "S": {
+                            if (config.getValue(arrayKey) instanceof CStringArray cStringArray) {
+                                List<String> strings = currentList.stream().toList();
+                                cStringArray.set(new StringArray(strings));
+                                currentList.clear();
+                            }
+                            break;
+                        }
                     }
                     arrayKey = "";
                     continue;
@@ -123,8 +131,13 @@ public class CExporter {
                     String arrayType = arrayKey.split("_")[1];
 
                     switch (arrayType) {
-                        case "I": {
+                        case "F": {
                             currentList.add(line.substring(0, line.length() - 1));
+                            break;
+                        }
+                        case "S": {
+                            String stringValue = line.endsWith(",") ? line.substring(0, line.length() - 1) : line;
+                            currentList.add(stringValue.substring(1, stringValue.length() - 1));
                             break;
                         }
                     }

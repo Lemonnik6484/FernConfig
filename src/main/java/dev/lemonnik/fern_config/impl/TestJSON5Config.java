@@ -9,6 +9,7 @@ import dev.lemonnik.fern_config.utils.FloatArray;
 import dev.lemonnik.fern_config.utils.MaskType;
 
 //? if >1.19.2 {
+import dev.lemonnik.fern_config.utils.StringArray;
 import net.minecraft.core.registries.BuiltInRegistries;
 //?} else {
 /*import net.minecraft.core.Registry;
@@ -69,5 +70,11 @@ public class TestJSON5Config extends CConfig {
             "array_of_floats",
             "Everything here depends on line breaks, DO NOT serialize configs unless you want them to break",
             new FloatArray(List.of(1F, 2.2F, 33.777F))
+    ));
+
+    public final CStringArray string_array = register(COMPLEX_THINGS, new CStringArray(
+            "array_of_strings",
+            "You can store text here too!",
+            new StringArray(List.of("Hello", "World", "!"))
     ));
 }
