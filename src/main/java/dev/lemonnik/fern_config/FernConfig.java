@@ -45,7 +45,7 @@ public class FernConfig
     public static final String MOD_ID = /*$ mod_id */"fern_config";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
-	public static final String VERSION = /*$ mod_version */"1.3.0";
+	public static final String VERSION = /*$ mod_version */"1.4.0";
     public static final int CONF_VERSION = Integer.parseInt(VERSION.split("\\.")[0]);
 
 	public static final TestJSON5Config JSON5_CONFIG = new TestJSON5Config();
