@@ -150,6 +150,13 @@ public class CExporter {
 
                     String prefix = key.split("_")[0];
 
+                    if (key.equals("CFGVRSN")) {
+                        if (Integer.parseInt(value) > FernConfig.CONF_VERSION) {
+                            FernConfig.LOGGER.error("Config version is higher than expected. Expected: {}, Found: {}", FernConfig.CONF_VERSION, Integer.parseInt(value));
+                            return defaultConfig;
+                        }
+                    }
+
                     try {
                         switch (prefix) {
                             case "B": {
@@ -234,6 +241,8 @@ public class CExporter {
 
         if (format == Format.JSON5) {
             sb.append("{\n");
+            sb.append(tab.repeat(currTab)).append("// Config version, DON'T CHANGE!!!\n");
+            sb.append(tab.repeat(currTab)).append("\"CFGVRSN\": ").append(FernConfig.CONF_VERSION).append(",\n\n");
             for (CCategory category : map.map().keySet()) {
                 sb.append(tab.repeat(currTab)).append("/*\n");
                 for (String comment : category.description()) {
@@ -255,6 +264,11 @@ public class CExporter {
             }
             sb.append("}");
         } else if (format == Format.TOML) {
+
+            sb.append("[Config_version]\n");
+            sb.append("# DON'T CHANGE!!!\n");
+            sb.append("CFGVRSN = ").append(FernConfig.CONF_VERSION).append("\n\n");
+
             for (CCategory category : map.map().keySet()) {
                 for (String comment : category.description()) {
                     sb.append("# ").append(comment).append("\n");
