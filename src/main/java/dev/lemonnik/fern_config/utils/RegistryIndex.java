@@ -44,7 +44,7 @@ public class RegistryIndex {
         *///?}
             //? if >=1.21.11 {
             Identifier identifier = key.identifier();
-            //?} else if >1.18.2 {
+            //?} elif >1.18.2 {
             /*ResourceLocation identifier = key.location();
             *///?}
 

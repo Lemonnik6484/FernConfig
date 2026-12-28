@@ -50,7 +50,7 @@ public class TestJSON5Config extends CConfig {
     public final CMask block_mask_itself = register(COMPLEX_THINGS, new CMask(
             "block_mask",
             "This is mask itself that requires CEnum-of-MaskType's key to be created and config to access that enum -> ",
-            //? >1.19.2 {
+            //? if >1.19.2 {
             BuiltInRegistries.BLOCK,
             //?} else {
             /*Registry.BLOCK,
@@ -65,8 +65,8 @@ public class TestJSON5Config extends CConfig {
         )
     );
 
-    public final CFloatArray int_array = register(COMPLEX_THINGS, new CFloatArray(
-            "array_of_ints",
+    public final CFloatArray float_array = register(COMPLEX_THINGS, new CFloatArray(
+            "array_of_floats",
             "Everything here depends on line breaks, DO NOT serialize configs unless you want them to break",
             new FloatArray(List.of(1F, 2.2F, 33.777F))
     ));
