@@ -7,9 +7,9 @@ import dev.lemonnik.fern_config.types.*;
 import dev.lemonnik.fern_config.utils.CCategory;
 import dev.lemonnik.fern_config.utils.FloatArray;
 import dev.lemonnik.fern_config.utils.MaskType;
+import dev.lemonnik.fern_config.utils.StringArray;
 
 //? if >1.19.2 {
-import dev.lemonnik.fern_config.utils.StringArray;
 import net.minecraft.core.registries.BuiltInRegistries;
 //?} else {
 /*import net.minecraft.core.Registry;
