@@ -1,5 +1,11 @@
 # FernConfig Changelog
 
+1.4.0
+=====
+* Additions:
+    - String arrays
+    - Config version
+
 1.3.0
 =====
 Additions:
